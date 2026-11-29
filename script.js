@@ -376,7 +376,8 @@ document.addEventListener('DOMContentLoaded', function() {
             { name: 'Story Cave: Chip and the Fish', icon: '🐟', days: ['Saturday'], time: 'Afternoon', url: LF_APPS.cave, screen: true },
             BEDTIME ] },
         { stage: 4, label: 'Stage 4 · Vowel patterns', who: 'Reading words like cake, rain, star', tasks: [
-            { name: 'Word Castle spelling (5 minutes)', icon: '🏰', days: WEEKDAYS, time: 'Morning', url: LF_APPS.castle, screen: true },
+            { name: 'Sound Studio vowel patterns (5 minutes)', icon: '🔤', days: WEEKDAYS, time: 'Morning', url: LF_APPS.sound, screen: true },
+            { name: 'Word Castle spelling (5 minutes)', icon: '🏰', days: TTH, time: 'Afternoon', url: LF_APPS.castle, screen: true },
             { name: 'Fact Garden (8 minutes)', icon: '🌱', days: MWF, time: 'Morning', url: LF_APPS.garden, screen: true },
             { name: 'Read a mini-book aloud to a grown-up', icon: '📚', days: TTH, time: 'Afternoon', url: LF_APPS.books, screen: false },
             { name: 'Story Cave adventure (Level 1)', icon: '🐉', days: ['Friday'], time: 'Afternoon', url: LF_APPS.cave, screen: true },
