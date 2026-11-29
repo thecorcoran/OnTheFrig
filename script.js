@@ -383,9 +383,11 @@ document.addEventListener('DOMContentLoaded', function() {
             { name: 'Story Cave adventure (Level 1)', icon: '🐉', days: ['Friday'], time: 'Afternoon', url: LF_APPS.cave, screen: true },
             BEDTIME ] },
         { stage: 5, label: 'Stage 5 · Longer words', who: 'Reading longer words like rabbit, jumping', tasks: [
-            { name: 'Word Castle spelling (5 minutes)', icon: '🏰', days: WEEKDAYS, time: 'Morning', url: LF_APPS.castle, screen: true },
+            { name: 'Sound Studio syllables (5 minutes)', icon: '🔤', days: WEEKDAYS, time: 'Morning', url: LF_APPS.sound, screen: true },
+            { name: 'Word Castle spelling (5 minutes)', icon: '🏰', days: TTH, time: 'Afternoon', url: LF_APPS.castle, screen: true },
             { name: 'Fact Garden (8 minutes)', icon: '🌱', days: MWF, time: 'Morning', url: LF_APPS.garden, screen: true },
-            { name: 'Read a chapter book on the couch', icon: '📚', days: WEEKDAYS, time: 'Afternoon', url: null, screen: false },
+            { name: 'Read a Tier 5 mini-book aloud', icon: '📚', days: MWF, time: 'Afternoon', url: LF_APPS.books, screen: false },
+            { name: 'Read a chapter book on the couch', icon: '📕', days: WEEKDAYS, time: 'Afternoon', url: null, screen: false },
             { name: 'Story Cave adventure (Levels 2–3)', icon: '🔔', days: ['Friday'], time: 'Afternoon', url: LF_APPS.cave, screen: true },
             { name: 'Make your own Story Cave adventure', icon: '🗺️', days: ['Saturday'], time: 'Afternoon', url: LF_APPS.cave, screen: true },
             BEDTIME ] }
