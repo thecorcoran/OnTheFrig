@@ -1,5 +1,5 @@
 // On The Frig - Service Worker for Offline Use
-const CACHE_NAME = 'onthefrig-cache-v3';
+const CACHE_NAME = 'onthefrig-cache-v4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

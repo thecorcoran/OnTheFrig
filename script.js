@@ -369,7 +369,8 @@ document.addEventListener('DOMContentLoaded', function() {
             { name: 'Story Cave: The Big Red Hat', icon: '🎩', days: ['Saturday'], time: 'Afternoon', url: LF_APPS.cave, screen: true },
             BEDTIME ] },
         { stage: 3, label: 'Stage 3 · Blends and digraphs', who: 'Reading words like stop, ship, frog', tasks: [
-            { name: 'Word Castle spelling (5 minutes)', icon: '🏰', days: WEEKDAYS, time: 'Morning', url: LF_APPS.castle, screen: true },
+            { name: 'Sound Studio patterns (5 minutes)', icon: '🔤', days: WEEKDAYS, time: 'Morning', url: LF_APPS.sound, screen: true },
+            { name: 'Word Castle spelling (5 minutes)', icon: '🏰', days: TTH, time: 'Afternoon', url: LF_APPS.castle, screen: true },
             { name: 'Read a mini-book together', icon: '📚', days: MWF, time: 'Afternoon', url: LF_APPS.books, screen: false },
             { name: 'Write a story in Story Desk', icon: '✏️', days: ['Wednesday'], time: 'Afternoon', url: LF_APPS.desk, screen: true },
             { name: 'Story Cave: Chip and the Fish', icon: '🐟', days: ['Saturday'], time: 'Afternoon', url: LF_APPS.cave, screen: true },
