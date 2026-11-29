@@ -12,6 +12,11 @@ A responsive, printable weekly schedule planner and daily visual routine board d
 * **Whole-Family Assignment:** Assign any task to an individual or to everyone simultaneously with one click.
 * **Isolated Calendars:** Each member maintains their own independent weekly schedules and history.
 
+### 🌱 Learning Folk Week
+* **One-click starter week:** Tap **🌱 Learning Folk Week**, choose who it's for and their reading stage (1–5), and a calm week of reading is added: a few minutes a day in Sound Studio, Word Castle, Fact Garden or Story Cave, plus mini-books read together and a bedtime read-aloud.
+* **Shows the screen time up front:** The preview tells you about how many minutes a day are on a screen. The rest is off-screen.
+* **Links to each app:** Tasks carry an **Open ↗** link (hidden when printing). Edit or delete any task like any other; adding the week twice won't make duplicates.
+
 ### 2. 📅 7-Day Weekly Grid & Reusable General Schedules
 * **Dated or General (Reusable) Modes:** Toggle between:
   * **📅 Specific Dates:** Fills in numerical calendar dates under each day of the week (e.g. *Oct 24*, *10/24*).

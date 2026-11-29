@@ -52,6 +52,7 @@
 
                 <div class="week-tools">
                     <button type="button" id="copyPrevWeekBtn" class="btn-tool" title="Copy all tasks from the previous week into this week">📋 Copy Last Week's Schedule</button>
+                    <button type="button" id="lfWeekBtn" class="btn-tool btn-tool-lf" title="Add a starter week of short Learning Folk reading activities">🌱 Learning Folk Week</button>
                     <button type="button" id="clearWeekBtn" class="btn-tool btn-tool-danger" title="Clear tasks for this week only">Clear This Week</button>
                 </div>
             </div>
@@ -311,6 +312,32 @@
     </div>
 
     <!-- Safe Delete Confirmation Modal (Prevents accidental deletions) -->
+    <div id="lfWeekModal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="lfWeekTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="lfWeekTitle">🌱 Add a Learning Folk Week</h3>
+                <button type="button" id="closeLfWeekBtn" class="modal-close-btn" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <p class="lf-intro">A calm starter week of reading: a few minutes on a screen, and the rest read together and on paper. Every task links to its app, and you can edit or delete any of them.</p>
+                <fieldset class="lf-fieldset">
+                    <legend>Who is it for?</legend>
+                    <div id="lfWeekMembers" class="lf-members"></div>
+                </fieldset>
+                <fieldset class="lf-fieldset">
+                    <legend>Where are they in reading?</legend>
+                    <div id="lfWeekStages" class="lf-stages"></div>
+                    <p class="lf-help">Not sure? Sound Studio's <b>Grown-ups → Starting point</b> takes three minutes.</p>
+                </fieldset>
+                <div id="lfWeekPreview" class="lf-preview" aria-live="polite"></div>
+                <div class="modal-actions">
+                    <button type="button" id="cancelLfWeekBtn" class="btn-secondary-sm">Cancel</button>
+                    <button type="button" id="addLfWeekBtn" class="btn-primary">Add to This Week</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="deleteModal" class="modal-overlay" style="display: none;">
         <div class="modal-card modal-card-sm">
             <div class="modal-header">

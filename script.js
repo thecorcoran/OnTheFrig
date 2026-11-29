@@ -146,6 +146,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const currentWeekBtn = document.getElementById('currentWeekBtn');
     const weekDateInput = document.getElementById('weekDate');
     const copyPrevWeekBtn = document.getElementById('copyPrevWeekBtn');
+    const lfWeekBtn = document.getElementById('lfWeekBtn');
+    const lfWeekModal = document.getElementById('lfWeekModal');
+    const lfWeekMembers = document.getElementById('lfWeekMembers');
+    const lfWeekStages = document.getElementById('lfWeekStages');
+    const lfWeekPreview = document.getElementById('lfWeekPreview');
+    const addLfWeekBtn = document.getElementById('addLfWeekBtn');
     const clearWeekBtn = document.getElementById('clearWeekBtn');
 
     const taskNameInput = document.getElementById('taskName');
@@ -334,6 +340,162 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    // --- LEARNING FOLK WEEK ---
+    // Starter plans that follow the Learning Folk reading path. Screen time stays short;
+    // most of the week is reading together and on paper.
+    const LF = 'https://thecorcoran.github.io/';
+    const LF_APPS = {
+        sound: LF + 'soundstudio/', castle: LF + 'wordcastle/', garden: LF + 'factgarden/',
+        cave: LF + 'StoryCave/', desk: LF + 'StoryDesk/', books: LF + 'MiniBook/'
+    };
+    const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+    const MWF = ['Monday', 'Wednesday', 'Friday'];
+    const TTH = ['Tuesday', 'Thursday'];
+    const BEDTIME = { name: 'Bedtime read-aloud', icon: '📖', days: DAYS, time: 'Nighttime', url: null, screen: false };
+    const LF_PLANS = [
+        { stage: 1, label: 'Stage 1 · Letters and sounds', who: 'Learning letter sounds (often ages 4–6)', tasks: [
+            { name: 'Sound Studio (5 minutes)', icon: '🔤', days: WEEKDAYS, time: 'Morning', url: LF_APPS.sound, screen: true },
+            { name: 'Read a mini-book together', icon: '📚', days: TTH, time: 'Afternoon', url: LF_APPS.books, screen: false },
+            { name: 'Draw a story in Story Desk', icon: '🎨', days: ['Wednesday'], time: 'Afternoon', url: LF_APPS.desk, screen: true },
+            BEDTIME ] },
+        { stage: 2, label: 'Stage 2 · First words', who: 'Reading short words like cat, pig, sun', tasks: [
+            { name: 'Sound Studio (5 minutes)', icon: '🔤', days: WEEKDAYS, time: 'Morning', url: LF_APPS.sound, screen: true },
+            { name: 'Read a mini-book together', icon: '📚', days: MWF, time: 'Afternoon', url: LF_APPS.books, screen: false },
+            { name: 'Word Castle spelling (5 minutes)', icon: '🏰', days: TTH, time: 'Afternoon', url: LF_APPS.castle, screen: true },
+            { name: 'Story Cave: The Big Red Hat', icon: '🎩', days: ['Saturday'], time: 'Afternoon', url: LF_APPS.cave, screen: true },
+            BEDTIME ] },
+        { stage: 3, label: 'Stage 3 · Blends and digraphs', who: 'Reading words like stop, ship, frog', tasks: [
+            { name: 'Word Castle spelling (5 minutes)', icon: '🏰', days: WEEKDAYS, time: 'Morning', url: LF_APPS.castle, screen: true },
+            { name: 'Read a mini-book together', icon: '📚', days: MWF, time: 'Afternoon', url: LF_APPS.books, screen: false },
+            { name: 'Write a story in Story Desk', icon: '✏️', days: ['Wednesday'], time: 'Afternoon', url: LF_APPS.desk, screen: true },
+            { name: 'Story Cave: Chip and the Fish', icon: '🐟', days: ['Saturday'], time: 'Afternoon', url: LF_APPS.cave, screen: true },
+            BEDTIME ] },
+        { stage: 4, label: 'Stage 4 · Vowel patterns', who: 'Reading words like cake, rain, star', tasks: [
+            { name: 'Word Castle spelling (5 minutes)', icon: '🏰', days: WEEKDAYS, time: 'Morning', url: LF_APPS.castle, screen: true },
+            { name: 'Fact Garden (8 minutes)', icon: '🌱', days: MWF, time: 'Morning', url: LF_APPS.garden, screen: true },
+            { name: 'Read a mini-book aloud to a grown-up', icon: '📚', days: TTH, time: 'Afternoon', url: LF_APPS.books, screen: false },
+            { name: 'Story Cave adventure (Level 1)', icon: '🐉', days: ['Friday'], time: 'Afternoon', url: LF_APPS.cave, screen: true },
+            BEDTIME ] },
+        { stage: 5, label: 'Stage 5 · Longer words', who: 'Reading longer words like rabbit, jumping', tasks: [
+            { name: 'Word Castle spelling (5 minutes)', icon: '🏰', days: WEEKDAYS, time: 'Morning', url: LF_APPS.castle, screen: true },
+            { name: 'Fact Garden (8 minutes)', icon: '🌱', days: MWF, time: 'Morning', url: LF_APPS.garden, screen: true },
+            { name: 'Read a chapter book on the couch', icon: '📚', days: WEEKDAYS, time: 'Afternoon', url: null, screen: false },
+            { name: 'Story Cave adventure (Levels 2–3)', icon: '🔔', days: ['Friday'], time: 'Afternoon', url: LF_APPS.cave, screen: true },
+            { name: 'Make your own Story Cave adventure', icon: '🗺️', days: ['Saturday'], time: 'Afternoon', url: LF_APPS.cave, screen: true },
+            BEDTIME ] }
+    ];
+
+    function lfScreenMinutes(plan) {
+        // Rough daily average of planned screen minutes, from the numbers in task names (adventures count as 20)
+        let total = 0;
+        plan.tasks.filter(t => t.screen).forEach(t => {
+            const m = /\((\d+) minutes\)/.exec(t.name);
+            total += (m ? Number(m[1]) : 20) * t.days.length;
+        });
+        return Math.round(total / 7);
+    }
+
+    function openLfWeekModal() {
+        const members = state.children;
+        const active = getActiveMember();
+        lfWeekMembers.innerHTML = '';
+        members.forEach(m => {
+            const label = document.createElement('label');
+            label.className = 'lf-check';
+            const cb = document.createElement('input');
+            cb.type = 'checkbox'; cb.value = m.id; cb.checked = m.id === active.id;
+            label.appendChild(cb);
+            label.appendChild(document.createTextNode(' ' + m.name));
+            lfWeekMembers.appendChild(label);
+        });
+        lfWeekStages.innerHTML = '';
+        LF_PLANS.forEach(plan => {
+            const label = document.createElement('label');
+            label.className = 'lf-stage';
+            const rb = document.createElement('input');
+            rb.type = 'radio'; rb.name = 'lfStage'; rb.value = String(plan.stage); rb.checked = plan.stage === (state.lfLastStage || 1);
+            rb.addEventListener('change', renderLfPreview);
+            const text = document.createElement('span');
+            const b = document.createElement('b'); b.textContent = plan.label;
+            const small = document.createElement('small'); small.textContent = plan.who;
+            text.appendChild(b); text.appendChild(small);
+            label.appendChild(rb); label.appendChild(text);
+            lfWeekStages.appendChild(label);
+        });
+        renderLfPreview();
+        lfWeekModal.style.display = 'flex';
+        addLfWeekBtn.focus();
+    }
+
+    function selectedLfPlan() {
+        const rb = lfWeekStages.querySelector('input[name="lfStage"]:checked');
+        return LF_PLANS.find(p => String(p.stage) === (rb ? rb.value : '1')) || LF_PLANS[0];
+    }
+
+    function renderLfPreview() {
+        const plan = selectedLfPlan();
+        lfWeekPreview.innerHTML = '';
+        const h = document.createElement('div');
+        h.className = 'lf-preview-head';
+        h.textContent = `About ${lfScreenMinutes(plan)} minutes a day on a screen. The rest is off-screen.`;
+        lfWeekPreview.appendChild(h);
+        const ul = document.createElement('ul');
+        plan.tasks.forEach(t => {
+            const li = document.createElement('li');
+            const days = t.days.length === 7 ? 'Every day' : t.days.length === 5 && t.days.every(d => WEEKDAYS.includes(d)) ? 'Weekdays' : t.days.map(d => d.slice(0, 3)).join(', ');
+            li.textContent = `${t.icon} ${t.name} · ${days} · ${t.time}${t.screen ? '' : ' · off-screen'}`;
+            ul.appendChild(li);
+        });
+        lfWeekPreview.appendChild(ul);
+    }
+
+    function addLfWeek() {
+        const plan = selectedLfPlan();
+        const memberIds = [...lfWeekMembers.querySelectorAll('input:checked')].map(cb => cb.value);
+        if (memberIds.length === 0) { showToast('Choose at least one family member.'); return; }
+        let added = 0, skipped = 0;
+        memberIds.forEach(memberId => {
+            const tasks = getMemberWeekTasks(memberId);
+            plan.tasks.forEach((t, ti) => {
+                const groupId = t.days.length > 1 ? `rec_lf_${Date.now()}_${memberId}_${ti}` : null;
+                t.days.forEach((day, di) => {
+                    if (tasks.some(x => x.name === t.name && x.day === day)) { skipped++; return; }
+                    tasks.push({
+                        id: `task_lf_${Date.now()}_${memberId}_${ti}_${di}_${Math.random().toString(36).substr(2, 4)}`,
+                        name: t.name, icon: t.icon, day, time: t.time, mustDo: false, completed: false,
+                        recurringGroupId: groupId, url: t.url || null
+                    });
+                    added++;
+                });
+                if (!state.taskHistory.includes(t.name)) state.taskHistory.push(t.name);
+            });
+            state.schedules[memberId][state.selectedWeek] = tasks;
+        });
+        state.lfLastStage = plan.stage;
+        saveState();
+        updateTaskHistoryDatalist();
+        renderAll();
+        closeLfWeekModal();
+        showToast(added === 0 ? 'These are already on this week\'s schedule.'
+            : skipped ? `Added ${added} tasks. ${skipped} were already on the schedule.` : `Added ${added} tasks for the week. 🌱`);
+    }
+
+    function closeLfWeekModal() {
+        lfWeekModal.style.display = 'none';
+        lfWeekBtn.focus();
+    }
+
+    function makeTaskLink(task, className) {
+        if (!task.url) return null;
+        const a = document.createElement('a');
+        a.href = task.url; a.target = '_blank'; a.rel = 'noopener';
+        a.className = className + ' no-print';
+        a.textContent = 'Open ↗';
+        a.title = `Open ${task.name}`;
+        a.addEventListener('click', e => e.stopPropagation());
+        return a;
+    }
+
     // --- STORAGE & MIGRATION ---
     const loadState = () => {
         try {
@@ -354,7 +516,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     selectedTaskIcon: '🪥',
                     isIconUserModified: false,
                     schedules: (typeof parsed.schedules === 'object' && parsed.schedules !== null) ? parsed.schedules : {},
-                    taskHistory: Array.isArray(parsed.taskHistory) ? parsed.taskHistory : []
+                    taskHistory: Array.isArray(parsed.taskHistory) ? parsed.taskHistory : [],
+                    lfLastStage: parsed.lfLastStage || 1
                 };
 
                 // Sanitize tasks (ensure icon field exists)
@@ -686,6 +849,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         taskItem.appendChild(checkbox);
                         taskItem.appendChild(taskIconSpan);
                         taskItem.appendChild(taskNameSpan);
+                        const gridLink = makeTaskLink(task, 'task-open-link');
+                        if (gridLink) taskNameSpan.appendChild(gridLink);
                         taskItem.appendChild(actionDiv);
                         taskList.appendChild(taskItem);
                     });
@@ -795,6 +960,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     titleSpan.className = 'reader-card-title';
                     titleSpan.textContent = task.name;
                     contentBox.appendChild(titleSpan);
+
+                    const cardLink = makeTaskLink(task, 'reader-open-link');
+                    if (cardLink) contentBox.appendChild(cardLink);
 
                     if (task.mustDo) {
                         const tag = document.createElement('span');
@@ -973,7 +1141,8 @@ document.addEventListener('DOMContentLoaded', function() {
             time: t.time,
             mustDo: !!t.mustDo,
             completed: false,
-            recurringGroupId: t.recurringGroupId ? `rec_clone_${Date.now()}_${t.recurringGroupId}` : null
+            recurringGroupId: t.recurringGroupId ? `rec_clone_${Date.now()}_${t.recurringGroupId}` : null,
+            url: t.url || null
         }));
 
         setCurrentWeekTasks(clonedTasks);
@@ -1344,6 +1513,12 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     copyPrevWeekBtn.addEventListener('click', copyPreviousWeekSchedule);
+    lfWeekBtn.addEventListener('click', openLfWeekModal);
+    addLfWeekBtn.addEventListener('click', addLfWeek);
+    document.getElementById('closeLfWeekBtn').addEventListener('click', closeLfWeekModal);
+    document.getElementById('cancelLfWeekBtn').addEventListener('click', closeLfWeekModal);
+    lfWeekModal.addEventListener('click', e => { if (e.target === lfWeekModal) closeLfWeekModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && lfWeekModal.style.display === 'flex') closeLfWeekModal(); });
     clearWeekBtn.addEventListener('click', clearThisWeek);
 
     addTaskBtn.addEventListener('click', addTask);
