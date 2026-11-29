@@ -17,6 +17,15 @@ A responsive, printable weekly schedule planner and daily visual routine board d
 * **Shows the screen time up front:** The preview tells you about how many minutes a day are on a screen. The rest is off-screen.
 * **Links to each app:** Tasks carry an **Open ↗** link (hidden when printing). Edit or delete any task like any other; adding the week twice won't make duplicates.
 
+### 📖 Reading Stages: Routine Cards Your Reader Can Read
+* **Set a reading stage per person** (1–5, matching the Learning Folk path). Adding a Learning Folk Week sets it for you.
+* **Daily View shows what they can sound out:** words they can decode at their stage are dark and bold; harder words are light and dotted, and tap to hear them read aloud.
+* **Words for my reader:** in Edit Task, write an easier version of any task (e.g. *Get up* instead of *Morning routine*). A live check shows which words are above your reader's stage. The grown-up wording stays underneath, small.
+* Word stages come from the same phonics check used by Word Castle and Story Cave (`words.js`).
+
+### 🎨 Learning Folk Look
+* Cream paper, deep green and brick, matching the other Learning Folk apps.
+
 ### 2. 📅 7-Day Weekly Grid & Reusable General Schedules
 * **Dated or General (Reusable) Modes:** Toggle between:
   * **📅 Specific Dates:** Fills in numerical calendar dates under each day of the week (e.g. *Oct 24*, *10/24*).

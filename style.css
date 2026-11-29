@@ -1,22 +1,23 @@
 /* --- Base Variables & Reset --- */
 :root {
-    --primary-color: #2563eb;
-    --primary-hover: #1d4ed8;
-    --primary-light: #eff6ff;
-    --success-color: #16a34a;
-    --success-hover: #15803d;
-    --danger-color: #dc2626;
-    --danger-hover: #b91c1c;
-    --purple-color: #7c3aed;
-    --purple-light: #f5f3ff;
-    --amber-color: #d97706;
-    --amber-light: #fffbeb;
-    --bg-color: #f3f4f6;
+    /* Learning Folk family look: cream paper, deep green, brick, gold */
+    --primary-color: #2F7D5B;
+    --primary-hover: #256448;
+    --primary-light: #E5F4E4;
+    --success-color: #2F7D5B;
+    --success-hover: #256448;
+    --danger-color: #B3402F;
+    --danger-hover: #93301F;
+    --purple-color: #9C3D2F;
+    --purple-light: #F9ECE7;
+    --amber-color: #B7860F;
+    --amber-light: #F9EEDA;
+    --bg-color: #F6F1E7;
     --card-bg: #ffffff;
-    --text-main: #1f2937;
-    --text-muted: #6b7280;
-    --border-color: #e5e7eb;
-    --border-focus: #93c5fd;
+    --text-main: #2B2B2B;
+    --text-muted: #6B6B6B;
+    --border-color: #DDD5C7;
+    --border-focus: #8FC3A6;
     --radius: 10px;
     --radius-sm: 6px;
     --shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
@@ -29,7 +30,7 @@
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: "Atkinson Hyperlegible", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
     background-color: var(--bg-color);
     color: var(--text-main);
     margin: 0;
@@ -246,7 +247,7 @@ body {
 
 .family-chip.active-viewing {
     border-color: var(--primary-color);
-    background-color: #eff6ff;
+    background-color: #E5F4E4;
     box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
 }
 
@@ -405,7 +406,7 @@ body {
 }
 
 .btn-nav-outline:hover {
-    background-color: #dbeafe;
+    background-color: #DCEBDF;
 }
 
 .week-tools {
@@ -689,7 +690,7 @@ select:focus {
 
 .icon-chip.active {
     border-color: var(--primary-color);
-    background-color: #eff6ff;
+    background-color: #E5F4E4;
     box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.4);
     transform: scale(1.1);
 }
@@ -1082,7 +1083,7 @@ button {
     font-weight: 700;
     color: var(--primary-color);
     background-color: var(--primary-light);
-    border: 1px solid #bfdbfe;
+    border: 1px solid #C9DCCB;
     padding: 1px 7px;
     border-radius: 10px;
 }
@@ -1219,7 +1220,7 @@ button {
 
 .task-btn-action:hover {
     color: var(--primary-color);
-    background-color: #eff6ff;
+    background-color: #E5F4E4;
 }
 
 .delete-task-btn:hover {
@@ -1273,8 +1274,8 @@ button {
 }
 
 .early-reader-badge {
-    background-color: #fdf2f8;
-    color: #db2777;
+    background-color: #F9ECE7;
+    color: #9C3D2F;
     border: 1px solid #fbcfe8;
     padding: 2px 10px;
     border-radius: 12px;
@@ -1336,7 +1337,7 @@ button {
 }
 
 .reader-block-card.time-Afternoon {
-    border-top: 6px solid #3b82f6;
+    border-top: 6px solid #3F8F69;
 }
 
 .reader-block-card.time-Nighttime {
@@ -1391,7 +1392,7 @@ button {
 
 .reader-card-item:hover {
     border-color: var(--primary-color);
-    background-color: #eff6ff;
+    background-color: #E5F4E4;
     transform: translateY(-2px);
     box-shadow: var(--shadow);
 }
@@ -1923,3 +1924,21 @@ button {
 .task-open-link { margin-left: 0.4rem; font-size: 0.75rem; color: #2F7D5B; text-decoration: none; white-space: nowrap; }
 .reader-open-link { display: inline-block; margin-top: 0.25rem; font-size: 0.9rem; font-weight: 700; color: #2F7D5B; text-decoration: none; }
 .task-open-link:hover, .reader-open-link:hover { text-decoration: underline; }
+
+/* --- Learning Folk headings and brand --- */
+h1, .header-branding h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+.lf-family-tag { display: inline-block; margin-left: 0.5rem; font-size: 0.75rem; font-family: "Atkinson Hyperlegible", "Trebuchet MS", sans-serif; color: var(--primary-color); background: var(--primary-light); border-radius: 999px; padding: 2px 10px; vertical-align: 4px; text-decoration: none; }
+
+/* --- Reading stage: words the child can sound out --- */
+.stage-select-wrap { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.9rem; color: var(--text-muted); white-space: nowrap; }
+.stage-select-wrap select { font: inherit; width: auto; max-width: 14rem; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border-color); background: #fff; }
+.reader-legend { margin: 0.25rem 0 0; font-size: 0.95rem; color: var(--text-muted); }
+.reader-legend .rw-ok { font-weight: 700; color: var(--text-main); }
+.rw-ok { color: var(--text-main); font-weight: 700; }
+.rw-hard { color: #8A8478; font-weight: 400; border-bottom: 2px dotted #C9C2B6; cursor: pointer; background: none; border-top: none; border-left: none; border-right: none; padding: 0; font: inherit; }
+.rw-hard:hover, .rw-hard:focus-visible { color: var(--text-main); outline: none; border-bottom-color: var(--primary-color); }
+.reader-card-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+.reader-check { font-size: 0.85rem; margin-top: 6px; color: var(--text-muted); }
+.reader-check b { color: var(--danger-color); }
+.reader-check.ok { color: var(--primary-color); }
+@media print { .rw-hard { color: #555; border-bottom: none; } }

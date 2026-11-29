@@ -185,6 +185,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const calendarDateRadios = document.querySelectorAll('input[name="calendarDateMode"]');
 
     const readerDisplayName = document.getElementById('readerDisplayName');
+    const readerLegend = document.getElementById('readerLegend');
+    const readingStageSelect = document.getElementById('readingStageSelect');
+    const editReaderText = document.getElementById('editReaderText');
+    const readerTextCheck = document.getElementById('readerTextCheck');
     const readerDisplayDate = document.getElementById('readerDisplayDate');
     const readerDaySelector = document.getElementById('readerDaySelector');
     const readerRoutineContainer = document.getElementById('readerRoutineContainer');
@@ -472,6 +476,10 @@ document.addEventListener('DOMContentLoaded', function() {
             state.schedules[memberId][state.selectedWeek] = tasks;
         });
         state.lfLastStage = plan.stage;
+        memberIds.forEach(id => {
+            const m = state.children.find(c => c.id === id);
+            if (m && !m.readingStage) m.readingStage = plan.stage;
+        });
         saveState();
         updateTaskHistoryDatalist();
         renderAll();
@@ -484,6 +492,51 @@ document.addEventListener('DOMContentLoaded', function() {
         lfWeekModal.style.display = 'none';
         lfWeekBtn.focus();
     }
+
+    // --- READING STAGE: which words can this person sound out? ---
+    function wordStage(raw) {
+        const w = raw.toLowerCase().replace(/[^a-z']/g, '').replace(/^'+|'+$/g, '');
+        if (!w) return 0;
+        const T = window.WORD_STAGES || {};
+        if (T[w] !== undefined) return T[w];
+        if (w.endsWith("'s") && T[w.slice(0, -2)] !== undefined) return T[w.slice(0, -2)];
+        if (w.endsWith('es') && T[w.slice(0, -2)] !== undefined) return Math.max(T[w.slice(0, -2)], 5);
+        if (w.endsWith('s') && T[w.slice(0, -1)] !== undefined) return T[w.slice(0, -1)];
+        if (/(ing|ed)$/.test(w)) return 5;
+        return 9; // not on the list: treat as a grown-up word
+    }
+    function canRead(raw, stage) {
+        if (/^\d+$/.test(raw.replace(/[^\w]/g, ''))) return true; // numbers
+        const parts = raw.split('-').filter(Boolean); // mini-book, read-aloud: every part must be readable
+        return parts.length > 0 && parts.every(p => wordStage(p) <= stage);
+    }
+    function hardWords(text, stage) {
+        return (text.match(/[A-Za-z'-]+/g) || []).map(w => w.replace(/^-+|-+$/g, '')).filter(w => w && !canRead(w, stage));
+    }
+    // Fills el with the words of text: readable words bold, harder words light and tap-to-hear.
+    function renderReadableText(el, text, stage) {
+        el.textContent = '';
+        text.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { el.appendChild(document.createTextNode(part)); return; }
+            const core = part.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, '');
+            if (!core || canRead(core, stage)) {
+                const span = document.createElement('span');
+                span.className = 'rw-ok';
+                span.textContent = part;
+                el.appendChild(span);
+            } else {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'rw-hard';
+                btn.textContent = part;
+                btn.title = `Tap to hear "${core}"`;
+                btn.addEventListener('click', e => { e.stopPropagation(); speakTask(core); });
+                el.appendChild(btn);
+            }
+        });
+    }
+    function readingStageOf(member) { return Number(member && member.readingStage) || 0; }
 
     function makeTaskLink(task, className) {
         if (!task.url) return null;
@@ -878,6 +931,21 @@ document.addEventListener('DOMContentLoaded', function() {
         const selectedDay = state.selectedReaderDay || 'Monday';
 
         readerDisplayName.textContent = activeMember.name ? `${activeMember.name}'s Daily Routine` : "Family Member's Daily Routine";
+        const legendStage = readingStageOf(activeMember);
+        if (legendStage >= 2) {
+            readerLegend.hidden = false;
+            readerLegend.innerHTML = '';
+            const strong = document.createElement('span');
+            strong.className = 'rw-ok';
+            strong.textContent = 'Dark words';
+            readerLegend.appendChild(strong);
+            readerLegend.appendChild(document.createTextNode(` are ones ${activeMember.name || 'your reader'} can sound out at stage ${legendStage}. Tap a light word to hear it.`));
+        } else if (legendStage === 1) {
+            readerLegend.hidden = false;
+            readerLegend.textContent = 'Stage 1: look at the pictures and tap 🔊 to hear each task.';
+        } else {
+            readerLegend.hidden = true;
+        }
 
         // Requirement 6: Date formatting in daily view
         if (state.calendarDateMode === 'dated') {
@@ -958,8 +1026,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
                     const titleSpan = document.createElement('div');
                     titleSpan.className = 'reader-card-title';
-                    titleSpan.textContent = task.name;
+                    const readerStage = readingStageOf(activeMember);
+                    const cardText = task.readerText || task.name;
+                    if (readerStage >= 2) renderReadableText(titleSpan, cardText, readerStage);
+                    else titleSpan.textContent = cardText;
                     contentBox.appendChild(titleSpan);
+                    if (task.readerText && task.readerText !== task.name) {
+                        const sub = document.createElement('div');
+                        sub.className = 'reader-card-sub';
+                        sub.textContent = task.name;
+                        contentBox.appendChild(sub);
+                    }
 
                     const cardLink = makeTaskLink(task, 'reader-open-link');
                     if (cardLink) contentBox.appendChild(cardLink);
@@ -982,7 +1059,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     speakBtn.title = `Listen to "${task.name}" read aloud`;
                     speakBtn.addEventListener('click', (e) => {
                         e.stopPropagation();
-                        speakTask(task.name, task.time);
+                        speakTask(task.readerText || task.name, task.time);
                     });
 
                     const checkMark = document.createElement('button');
@@ -1051,7 +1128,36 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    function syncReadingStageSelect() {
+        const m = getActiveMember();
+        readingStageSelect.value = String(readingStageOf(m));
+    }
+
+    function updateReaderTextCheck() {
+        const m = getActiveMember();
+        const stage = readingStageOf(m);
+        const text = editReaderText.value.trim() || editTaskName.value.trim();
+        readerTextCheck.className = 'reader-check';
+        if (stage < 2) {
+            readerTextCheck.textContent = stage === 1 ? 'Stage 1 readers use the picture and 🔊.' : 'Set a reading stage for this person to check the words.';
+            return;
+        }
+        const hard = [...new Set(hardWords(text, stage))];
+        if (!hard.length) {
+            readerTextCheck.classList.add('ok');
+            readerTextCheck.textContent = `✓ Every word can be sounded out at stage ${stage}.`;
+        } else {
+            readerTextCheck.textContent = '';
+            readerTextCheck.appendChild(document.createTextNode(`Harder than stage ${stage}: `));
+            const b = document.createElement('b');
+            b.textContent = hard.join(', ');
+            readerTextCheck.appendChild(b);
+            readerTextCheck.appendChild(document.createTextNode('. Your reader can still tap these to hear them.'));
+        }
+    }
+
     function renderAll() {
+        syncReadingStageSelect();
         renderFamilyMemberChips();
         syncCalendarDateRadios();
         renderPrintStatus();
@@ -1142,7 +1248,8 @@ document.addEventListener('DOMContentLoaded', function() {
             mustDo: !!t.mustDo,
             completed: false,
             recurringGroupId: t.recurringGroupId ? `rec_clone_${Date.now()}_${t.recurringGroupId}` : null,
-            url: t.url || null
+            url: t.url || null,
+            readerText: t.readerText || null
         }));
 
         setCurrentWeekTasks(clonedTasks);
@@ -1327,6 +1434,8 @@ document.addEventListener('DOMContentLoaded', function() {
         editTaskName.value = task.name;
         editTimeOfDay.value = task.time;
         editIsMustDo.checked = !!task.mustDo;
+        editReaderText.value = task.readerText || '';
+        updateReaderTextCheck();
 
         editIconPicker.innerHTML = '';
         const commonIcons = ['🪥', '🦷', '🛏️', '👕', '🧼', '🛁', '🚽', '🎒', '📚', '✏️', '🍎', '🍽️', '🧸', '🧹', '🐕', '⚽', '🎹', '🌙', '⭐', ''];
@@ -1365,6 +1474,7 @@ document.addEventListener('DOMContentLoaded', function() {
         task.time = editTimeOfDay.value;
         task.mustDo = editIsMustDo.checked;
         task.icon = selectedIcon;
+        task.readerText = editReaderText.value.trim() || null;
 
         if (task.recurringGroupId) {
             const seriesTasks = currentTasks.filter(t => t.recurringGroupId === task.recurringGroupId && t.id !== task.id);
@@ -1376,6 +1486,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         st.time = task.time;
                         st.mustDo = task.mustDo;
                         st.icon = task.icon;
+                        st.readerText = task.readerText;
                     });
                 }
             }
@@ -1514,6 +1625,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
     copyPrevWeekBtn.addEventListener('click', copyPreviousWeekSchedule);
     lfWeekBtn.addEventListener('click', openLfWeekModal);
+    readingStageSelect.addEventListener('change', () => {
+        const m = getActiveMember();
+        m.readingStage = Number(readingStageSelect.value) || 0;
+        saveState();
+        renderAll();
+    });
+    editReaderText.addEventListener('input', updateReaderTextCheck);
+    editTaskName.addEventListener('input', () => { if (editTaskModal.style.display === 'flex') updateReaderTextCheck(); });
     addLfWeekBtn.addEventListener('click', addLfWeek);
     document.getElementById('closeLfWeekBtn').addEventListener('click', closeLfWeekModal);
     document.getElementById('cancelLfWeekBtn').addEventListener('click', closeLfWeekModal);

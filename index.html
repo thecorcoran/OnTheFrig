@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>On The Frig - Weekly Schedule & Daily Routine</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#2563eb">
+    <meta name="theme-color" content="#2F7D5B">
     <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="icon" type="image/png" href="icon-192.png">
     <link rel="stylesheet" href="style.css">
@@ -20,7 +20,7 @@
         <div class="controls no-print">
             <div class="app-header">
                 <div class="header-branding">
-                    <h2>On The Frig</h2>
+                    <h2>On The Frig <a class="lf-family-tag" href="https://thecorcoran.github.io/learningfolk/" title="Part of Learning Folk">Learning Folk</a></h2>
                     <span class="header-tagline">Organize routines, chores & schedules for the whole family</span>
                 </div>
                 <div class="header-actions">
@@ -73,6 +73,16 @@
                             <button type="button" class="btn-preset" id="presetAllChildren" title="Assign task to all family members">👥 Whole Family</button>
                             <button type="button" id="addChildBtn" class="btn-link">+ Add Member</button>
                             <button type="button" id="renameChildBtn" class="btn-link" title="Rename currently selected family member">✏️ Rename</button>
+                            <label class="stage-select-wrap" title="Daily View shows which words this person can sound out">📖 Reading stage
+                                <select id="readingStageSelect">
+                                    <option value="0">Not set</option>
+                                    <option value="1">1 · Letters and sounds</option>
+                                    <option value="2">2 · First words</option>
+                                    <option value="3">3 · Blends and digraphs</option>
+                                    <option value="4">4 · Vowel patterns</option>
+                                    <option value="5">5 · Longer words</option>
+                                </select>
+                            </label>
                             <button type="button" id="deleteChildBtn" class="btn-link text-danger" title="Remove currently selected family member">🗑️ Delete</button>
                         </div>
                     </div>
@@ -229,6 +239,7 @@
             <div class="reader-board-header">
                 <div class="reader-header-info">
                     <h1 id="readerDisplayName">Family Member's Daily Routine</h1>
+                    <p id="readerLegend" class="reader-legend no-print" hidden></p>
                     <div class="reader-subhead">
                         <span id="readerDisplayDate">Today's Routine</span>
                         <span class="early-reader-badge">📋 Daily Routine View</span>
@@ -280,6 +291,11 @@
                 <div class="form-group">
                     <label for="editTaskName">Task Name:</label>
                     <input type="text" id="editTaskName">
+                </div>
+                <div class="form-group" style="margin-top: 12px;" id="readerTextGroup">
+                    <label for="editReaderText">Words for my reader (optional):</label>
+                    <input type="text" id="editReaderText" placeholder="Easier words shown on the Daily View card, e.g. Get in bed.">
+                    <div id="readerTextCheck" class="reader-check" aria-live="polite"></div>
                 </div>
                 <div class="form-group" style="margin-top: 12px;">
                     <label for="editTimeOfDay">Time of Day:</label>
@@ -355,6 +371,7 @@
         </div>
     </div>
 
+    <script src="words.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

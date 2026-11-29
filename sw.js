@@ -1,11 +1,12 @@
 // On The Frig - Service Worker for Offline Use
-const CACHE_NAME = 'onthefrig-cache-v2';
+const CACHE_NAME = 'onthefrig-cache-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './schedule.html',
   './style.css',
   './script.js',
+  './words.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
