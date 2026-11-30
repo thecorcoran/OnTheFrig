@@ -350,7 +350,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const LF = 'https://thecorcoran.github.io/';
     const LF_APPS = {
         sound: LF + 'soundstudio/', castle: LF + 'wordcastle/', garden: LF + 'factgarden/',
-        cave: LF + 'StoryCave/', desk: LF + 'StoryDesk/', books: LF + 'MiniBook/',
+        cave: LF + 'StoryCave/', desk: 'https://learningfolk.com/reading/story-desk/', books: 'https://learningfolk.com/little-books/',
         readToMe: 'https://learningfolk.com/reading/read-to-me/'
     };
     const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
@@ -360,36 +360,38 @@ document.addEventListener('DOMContentLoaded', function() {
     const LF_PLANS = [
         { stage: 1, label: 'Stage 1 · Letters and sounds', who: 'Learning letter sounds (often ages 4–6)', tasks: [
             { name: 'Sound Studio (5 minutes)', icon: '🔤', days: WEEKDAYS, time: 'Morning', url: LF_APPS.sound, screen: true },
-            { name: 'Read a mini-book together', icon: '📚', days: TTH, time: 'Afternoon', url: LF_APPS.books, screen: false },
-            { name: 'Draw a story in Story Desk', icon: '🎨', days: ['Wednesday'], time: 'Afternoon', url: LF_APPS.desk, screen: true },
+            { name: 'Read a little book together', icon: '📚', days: TTH, time: 'Afternoon', url: LF_APPS.books + '?stage=1', screen: false },
+            { name: 'Draw and tell a story in Story Desk', icon: '🎨', days: ['Wednesday'], time: 'Afternoon', url: LF_APPS.desk, screen: true },
             BEDTIME ] },
         { stage: 2, label: 'Stage 2 · First words', who: 'Reading short words like cat, pig, sun', tasks: [
             { name: 'Sound Studio (5 minutes)', icon: '🔤', days: WEEKDAYS, time: 'Morning', url: LF_APPS.sound, screen: true },
-            { name: 'Read a mini-book together', icon: '📚', days: MWF, time: 'Afternoon', url: LF_APPS.books, screen: false },
+            { name: 'Read a little book together', icon: '📚', days: MWF, time: 'Afternoon', url: LF_APPS.books + '?stage=2', screen: false },
             { name: 'Word Castle spelling (5 minutes)', icon: '🏰', days: TTH, time: 'Afternoon', url: LF_APPS.castle, screen: true },
+            { name: 'Draw and label in Story Desk', icon: '🎨', days: ['Wednesday'], time: 'Afternoon', url: LF_APPS.desk, screen: true },
             { name: 'Story Cave: The Big Red Hat', icon: '🎩', days: ['Saturday'], time: 'Afternoon', url: LF_APPS.cave, screen: true },
             BEDTIME ] },
         { stage: 3, label: 'Stage 3 · Blends and digraphs', who: 'Reading words like stop, ship, frog', tasks: [
             { name: 'Sound Studio patterns (5 minutes)', icon: '🔤', days: WEEKDAYS, time: 'Morning', url: LF_APPS.sound, screen: true },
             { name: 'Word Castle spelling (5 minutes)', icon: '🏰', days: TTH, time: 'Afternoon', url: LF_APPS.castle, screen: true },
-            { name: 'Read a mini-book together', icon: '📚', days: MWF, time: 'Afternoon', url: LF_APPS.books, screen: false },
-            { name: 'Write a story in Story Desk', icon: '✏️', days: ['Wednesday'], time: 'Afternoon', url: LF_APPS.desk, screen: true },
+            { name: 'Read a little book together', icon: '📚', days: MWF, time: 'Afternoon', url: LF_APPS.books + '?stage=3', screen: false },
+            { name: 'Make a story board in Story Desk', icon: '✏️', days: ['Wednesday'], time: 'Afternoon', url: LF_APPS.desk, screen: true },
             { name: 'Story Cave: Chip and the Fish', icon: '🐟', days: ['Saturday'], time: 'Afternoon', url: LF_APPS.cave, screen: true },
             BEDTIME ] },
         { stage: 4, label: 'Stage 4 · Vowel patterns', who: 'Reading words like cake, rain, star', tasks: [
             { name: 'Sound Studio vowel patterns (5 minutes)', icon: '🔤', days: WEEKDAYS, time: 'Morning', url: LF_APPS.sound, screen: true },
             { name: 'Word Castle spelling (5 minutes)', icon: '🏰', days: TTH, time: 'Afternoon', url: LF_APPS.castle, screen: true },
             { name: 'Fact Garden (8 minutes)', icon: '🌱', days: MWF, time: 'Morning', url: LF_APPS.garden, screen: true },
-            { name: 'Read a mini-book aloud to a grown-up', icon: '📚', days: TTH, time: 'Afternoon', url: LF_APPS.books, screen: false },
-            { name: 'Story Cave adventure (Level 1)', icon: '🐉', days: ['Friday'], time: 'Afternoon', url: LF_APPS.cave, screen: true },
+            { name: 'Read a little book aloud to a grown-up', icon: '📚', days: TTH, time: 'Afternoon', url: LF_APPS.books + '?stage=4', screen: false },
+            { name: 'Make a story board in Story Desk', icon: '✏️', days: ['Wednesday'], time: 'Afternoon', url: LF_APPS.desk, screen: true },
+            { name: 'Story Cave adventure (stage 4)', icon: '🐉', days: ['Friday'], time: 'Afternoon', url: LF_APPS.cave, screen: true },
             BEDTIME ] },
         { stage: 5, label: 'Stage 5 · Longer words', who: 'Reading longer words like rabbit, jumping', tasks: [
             { name: 'Sound Studio syllables (5 minutes)', icon: '🔤', days: WEEKDAYS, time: 'Morning', url: LF_APPS.sound, screen: true },
             { name: 'Word Castle spelling (5 minutes)', icon: '🏰', days: TTH, time: 'Afternoon', url: LF_APPS.castle, screen: true },
             { name: 'Fact Garden (8 minutes)', icon: '🌱', days: MWF, time: 'Morning', url: LF_APPS.garden, screen: true },
-            { name: 'Read a Tier 5 mini-book aloud', icon: '📚', days: MWF, time: 'Afternoon', url: LF_APPS.books, screen: false },
+            { name: 'Read a stage 5 little book aloud', icon: '📚', days: MWF, time: 'Afternoon', url: LF_APPS.books + '?stage=5', screen: false },
             { name: 'Read a chapter book on the couch', icon: '📕', days: WEEKDAYS, time: 'Afternoon', url: null, screen: false },
-            { name: 'Story Cave adventure (Levels 2–3)', icon: '🔔', days: ['Friday'], time: 'Afternoon', url: LF_APPS.cave, screen: true },
+            { name: 'Story Cave adventure (stage 5)', icon: '🔔', days: ['Friday'], time: 'Afternoon', url: LF_APPS.cave, screen: true },
             { name: 'Make your own Story Cave adventure', icon: '🗺️', days: ['Saturday'], time: 'Afternoon', url: LF_APPS.cave, screen: true },
             BEDTIME ] }
     ];
