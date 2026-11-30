@@ -12,13 +12,13 @@ A responsive, printable weekly schedule planner and daily visual routine board d
 * **Whole-Family Assignment:** Assign any task to an individual or to everyone simultaneously with one click.
 * **Isolated Calendars:** Each member maintains their own independent weekly schedules and history.
 
-### 🌱 Learning Folk Week
-* **One-click starter week:** Tap **🌱 Learning Folk Week**, choose who it's for and their reading stage (1–5), and a calm week of reading is added: a few minutes a day in Sound Studio, Word Castle, Fact Garden or Story Cave, plus mini-books read together and a bedtime read-aloud.
+### 🌱 Reading Folk Week
+* **One-click starter week:** Tap **🌱 Reading Folk Week**, choose who it's for and their reading stage (1–5), and a calm week of reading is added: a few minutes a day in Sound Studio, Word Castle, Fact Garden or Story Cave, plus mini-books read together and a bedtime read-aloud from Read to Me.
 * **Shows the screen time up front:** The preview tells you about how many minutes a day are on a screen. The rest is off-screen.
 * **Links to each app:** Tasks carry an **Open ↗** link (hidden when printing). Edit or delete any task like any other; adding the week twice won't make duplicates.
 
 ### 📖 Reading Stages: Routine Cards Your Reader Can Read
-* **Set a reading stage per person** (1–5, matching the Learning Folk path). Adding a Learning Folk Week sets it for you.
+* **Set a reading stage per person** (1–5, matching the Reading Folk path from Learning Folk). Adding a Reading Folk Week sets it for you.
 * **Daily View shows what they can sound out:** words they can decode at their stage are dark and bold; harder words are light and dotted, and tap to hear them read aloud.
 * **Words for my reader:** in Edit Task, write an easier version of any task (e.g. *Get up* instead of *Morning routine*). A live check shows which words are above your reader's stage. The grown-up wording stays underneath, small.
 * Word stages come from the same phonics check used by Word Castle and Story Cave (`words.js`).

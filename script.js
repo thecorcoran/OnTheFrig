@@ -345,17 +345,18 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // --- LEARNING FOLK WEEK ---
-    // Starter plans that follow the Learning Folk reading path. Screen time stays short;
+    // Starter plans that follow the Reading Folk path (from Learning Folk). Screen time stays short;
     // most of the week is reading together and on paper.
     const LF = 'https://thecorcoran.github.io/';
     const LF_APPS = {
         sound: LF + 'soundstudio/', castle: LF + 'wordcastle/', garden: LF + 'factgarden/',
-        cave: LF + 'StoryCave/', desk: LF + 'StoryDesk/', books: LF + 'MiniBook/'
+        cave: LF + 'StoryCave/', desk: LF + 'StoryDesk/', books: LF + 'MiniBook/',
+        readToMe: 'https://learningfolk.com/reading/read-to-me/'
     };
     const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
     const MWF = ['Monday', 'Wednesday', 'Friday'];
     const TTH = ['Tuesday', 'Thursday'];
-    const BEDTIME = { name: 'Bedtime read-aloud', icon: '📖', days: DAYS, time: 'Nighttime', url: null, screen: false };
+    const BEDTIME = { name: 'Bedtime read-aloud (Read to Me)', icon: '📖', days: DAYS, time: 'Nighttime', url: LF_APPS.readToMe, screen: false };
     const LF_PLANS = [
         { stage: 1, label: 'Stage 1 · Letters and sounds', who: 'Learning letter sounds (often ages 4–6)', tasks: [
             { name: 'Sound Studio (5 minutes)', icon: '🔤', days: WEEKDAYS, time: 'Morning', url: LF_APPS.sound, screen: true },
